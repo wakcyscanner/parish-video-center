@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "parish-video-center/live",
+	"title": "Parish Live",
+	"category": "media",
+	"icon": "video-alt2",
+	"description": "The Mass that is on now, or the latest recording.",
+	"keywords": [ "live", "stream", "mass", "video", "player" ],
+	"textdomain": "parish-video-center",
+	"attributes": {
+		"title": { "type": "string", "default": "" },
+		"showNext": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "svc-live-editor",
+	"editorStyle": "svc-video-center",
+	"style": "svc-video-center",
+	"viewScript": "svc-live"
+}

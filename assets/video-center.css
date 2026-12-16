@@ -652,3 +652,110 @@
 	font-size: 0.95em;
 	text-align: center;
 }
+
+/* Live player ([parish_live] / Parish Live block) */
+
+.svc-live {
+	margin: 0 0 1.5rem;
+}
+
+.svc-live-stage {
+	position: relative;
+	aspect-ratio: 16 / 9;
+	background-color: #000;
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.svc-live-stage iframe,
+.svc-live-poster,
+.svc-live-poster img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+.svc-live-poster {
+	padding: 0;
+	background: none;
+	cursor: pointer;
+}
+
+.svc-live-poster img {
+	object-fit: cover;
+}
+
+.svc-live-poster svg {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+.svc-live-poster:focus-visible {
+	outline: 3px solid #00adef;
+	outline-offset: -3px;
+}
+
+.svc-live-stage .svc-live-card {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	padding: 1rem;
+	color: #fff;
+	font-size: 1.1em;
+	text-align: center;
+}
+
+.svc-live-switch:not([hidden]) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+	margin-top: 0.75rem;
+	padding: 0.75rem 1rem;
+	border-radius: 8px;
+	background: #fbeaea;
+	color: #3d0c0c;
+}
+
+.svc-live-switch button {
+	padding: 0.5rem 1rem;
+	border: 0;
+	border-radius: 4px;
+	background: #a81414;
+	color: #fff;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.svc-live-now,
+.svc-live-next {
+	margin: 0.75rem 0 0;
+}
+
+.svc-live-badge {
+	display: inline-block;
+	margin-right: 0.35rem;
+	padding: 0.1rem 0.5rem;
+	border-radius: 4px;
+	background: #e4e4e4;
+	color: #333;
+	font-size: 0.8em;
+	font-weight: 700;
+}
+
+.svc-live-badge--on {
+	background: #a81414;
+	color: #fff;
+}
+
+.svc-live-next {
+	font-size: 0.95em;
+}

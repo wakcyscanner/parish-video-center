@@ -72,6 +72,10 @@ Plugin options and scheduled events are removed. Video posts and sideloaded medi
 
 == Changelog ==
 
+= 1.14.0-beta.2 =
+* New "Parish Live" block and [parish_live] shortcode: shows the stream when one is on and the latest recording otherwise, with what is next and a countdown on the day. A page left open is switched to live when the stream starts; someone watching a recording is offered the stream instead of losing their place. Set the address under Settings → Live streaming. Needs the parish-stream system.
+* /live-embed/ serves the same player on its own, for an iframe on pages the plugin can't reach. Its address never changes.
+
 = 1.14.0-beta.1 =
 * Video library: videos can now be hosted in a Bunny Stream library alongside, or instead of, Vimeo. Connect it under Settings (Library ID, API key, CDN hostname — or the BUNNY_STREAM_LIBRARY_ID / BUNNY_STREAM_API_KEY / BUNNY_STREAM_CDN_HOST constants in wp-config.php). A topic linked to a library collection syncs that collection into posts, the same way a Vimeo showcase does; videos in unlinked collections stay in the library without posts.
 * New "Video Library" screen: upload videos (resumable, straight from the browser to the library), edit titles and descriptions, replace thumbnails, preview, delete, and manage collections without leaving WordPress.

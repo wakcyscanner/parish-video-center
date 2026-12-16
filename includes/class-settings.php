@@ -102,6 +102,7 @@ class SVC_Settings {
 			'bunny_library_id' => isset( $input['bunny_library_id'] ) ? preg_replace( '/\D/', '', $input['bunny_library_id'] ) : $current['bunny_library_id'],
 			'bunny_api_key'    => $bunny_key,
 			'bunny_cdn_host'   => isset( $input['bunny_cdn_host'] ) ? svc_sanitize_hostname( $input['bunny_cdn_host'] ) : $current['bunny_cdn_host'],
+			'live_host'        => isset( $input['live_host'] ) ? svc_sanitize_hostname( $input['live_host'] ) : $current['live_host'],
 			'singular'       => $singular,
 			'plural'         => $plural,
 			'slug'           => $slug,
@@ -329,6 +330,17 @@ class SVC_Settings {
 								<?php esc_html_e( 'Collections are linked per topic: every video in a linked collection gets its own post and appears on that topic\'s landing page.', 'parish-video-center' ); ?>
 								<a href="<?php echo esc_url( admin_url( 'edit-tags.php?taxonomy=' . SVC_Topics::TAXONOMY . '&post_type=' . SVC_Post_Type::POST_TYPE ) ); ?>"><?php esc_html_e( 'Manage Topics', 'parish-video-center' ); ?></a>
 							</p>
+						</td>
+					</tr>
+				</table>
+
+				<h2><?php esc_html_e( 'Live streaming', 'parish-video-center' ); ?></h2>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><label for="svc-live-host"><?php esc_html_e( 'Streaming system address', 'parish-video-center' ); ?></label></th>
+						<td>
+							<input type="text" id="svc-live-host" name="svc_settings[live_host]" value="<?php echo esc_attr( $settings['live_host'] ); ?>" class="regular-text" placeholder="stream.yourparish.org">
+							<p class="description"><?php esc_html_e( 'Where the "Parish Live" block and the [parish_live] shortcode look to see what is on. Leave empty if you don\'t stream live this way.', 'parish-video-center' ); ?></p>
 						</td>
 					</tr>
 				</table>

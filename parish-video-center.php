@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Parish Video Center
  * Description: Syncs a Vimeo showcase into WordPress video posts with a gallery archive, single video pages, and VideoObject structured data. Post labels and URL slug are configurable (Homilies, Sermons, Messages, …).
- * Version: 1.14.0-beta.1
+ * Version: 1.14.0-beta.2
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: St. Paul the Apostle Catholic Church
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SVC_VERSION', '1.14.0-beta.1' );
+define( 'SVC_VERSION', '1.14.0-beta.2' );
 define( 'SVC_PLUGIN_FILE', __FILE__ );
 define( 'SVC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SVC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -37,6 +37,7 @@ require_once SVC_PLUGIN_DIR . 'includes/class-social-meta.php';
 require_once SVC_PLUGIN_DIR . 'includes/class-sitemap.php';
 require_once SVC_PLUGIN_DIR . 'includes/class-embeds.php';
 require_once SVC_PLUGIN_DIR . 'includes/class-video-embed.php';
+require_once SVC_PLUGIN_DIR . 'includes/class-live.php';
 require_once SVC_PLUGIN_DIR . 'includes/class-email-share.php';
 require_once SVC_PLUGIN_DIR . 'includes/class-rest.php';
 
@@ -54,6 +55,7 @@ SVC_Social_Meta::init();
 SVC_Sitemap::init();
 SVC_Embeds::init();
 SVC_Video_Embed::init();
+SVC_Live::init();
 SVC_Email_Share::init();
 SVC_Rest::init();
 
@@ -70,6 +72,7 @@ function svc_get_settings() {
 		'bunny_library_id' => '',
 		'bunny_api_key'    => '',
 		'bunny_cdn_host'   => '',
+		'live_host'        => '',
 		'singular'       => 'Video',
 		'plural'         => 'Videos',
 		'slug'           => 'videos',
