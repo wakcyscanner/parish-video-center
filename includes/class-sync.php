@@ -438,7 +438,9 @@ class SVC_Sync {
 
 		return array(
 			'id'          => $id,
-			'title'       => isset( $video['name'] ) ? (string) $video['name'] : '',
+			// Titles are plain text; when an admin runs the sync, WordPress
+			// wouldn't strip tags from them, so do it here.
+			'title'       => isset( $video['name'] ) ? wp_strip_all_tags( (string) $video['name'] ) : '',
 			'description' => isset( $video['description'] ) ? (string) $video['description'] : '',
 			'created'     => isset( $video['created_time'] ) ? (string) $video['created_time'] : '',
 			'duration'    => isset( $video['duration'] ) ? (int) $video['duration'] : 0,
@@ -486,7 +488,7 @@ class SVC_Sync {
 
 		return array(
 			'id'          => $guid,
-			'title'       => isset( $video['title'] ) ? (string) $video['title'] : '',
+			'title'       => isset( $video['title'] ) ? wp_strip_all_tags( (string) $video['title'] ) : '',
 			'description' => isset( $video['description'] ) ? (string) $video['description'] : '',
 			'created'     => isset( $video['dateUploaded'] ) ? (string) $video['dateUploaded'] : '',
 			'duration'    => isset( $video['length'] ) ? (int) $video['length'] : 0,

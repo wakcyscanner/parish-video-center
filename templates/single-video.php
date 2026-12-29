@@ -33,7 +33,7 @@ while ( have_posts() ) :
 				?>
 				<div class="svc-info">
 					<?php if ( ! $svc_theme_banner ) : ?>
-						<h1 class="svc-title"><?php the_title(); ?></h1>
+						<h1 class="svc-title"><?php echo wp_kses_post( get_the_title() ); ?></h1>
 					<?php endif; ?>
 					<div class="svc-meta"><?php echo esc_html( get_the_date() ); ?></div>
 					<?php
