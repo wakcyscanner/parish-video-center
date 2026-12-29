@@ -376,16 +376,23 @@ class SVC_Bunny_Library {
 		if ( is_wp_error( $collections ) ) {
 			return $collections;
 		}
+		// Checked before deleting, and only deleted once found: a collection
+		// missing from the list may still hold videos.
+		$found = false;
 		foreach ( $collections as $collection ) {
 			if ( $collection['guid'] !== $guid ) {
 				continue;
 			}
+			$found = true;
 			if ( $collection['count'] > 0 ) {
 				return new WP_Error( 'svc_bunny_not_empty', __( 'Move or delete the videos in this collection first — deleting a collection would delete its videos.', 'parish-video-center' ) );
 			}
 			if ( $collection['topic'] ) {
 				return new WP_Error( 'svc_bunny_linked', __( 'This collection is linked to a topic. Unlink it on the Topics screen first.', 'parish-video-center' ) );
 			}
+		}
+		if ( ! $found ) {
+			return new WP_Error( 'svc_bunny_not_found', __( 'That collection could not be found. Reload the page and try again.', 'parish-video-center' ) );
 		}
 
 		$result = SVC_Bunny_API::delete_collection( $guid );

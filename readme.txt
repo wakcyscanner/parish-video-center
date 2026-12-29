@@ -4,7 +4,7 @@ Tags: vimeo, video, sermons, homilies, church
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.13.0
+Stable tag: 1.13.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,12 @@ Plugin options and scheduled events are removed. Video posts and sideloaded medi
 
 == Changelog ==
 
+= 1.14.0-beta.3 =
+* Includes the 1.13.1 security fixes.
+* Library titles from Bunny are stored as plain text, like Vimeo's.
+* A Bunny collection is only deleted after it has been found and checked to be empty and unlinked.
+* The live player starts muted when it switches to a stream by itself, so phones and tablets don't block it. Pressing play still starts it with sound.
+
 = 1.14.0-beta.2 =
 * New "Parish Live" block and [parish_live] shortcode: shows the stream when one is on and the latest recording otherwise, with what is next and a countdown on the day. A page left open is switched to live when the stream starts; someone watching a recording is offered the stream instead of losing their place. Set the address under Settings → Live streaming. Needs the parish-stream system.
 * /live-embed/ serves the same player on its own, for an iframe on pages the plugin can't reach. Its address never changes.
@@ -84,6 +90,11 @@ Plugin options and scheduled events are removed. Video posts and sideloaded medi
 * Vertical videos: each video's shape is now recorded, and players are sized to it. A tall video gets a tall, centred player (capped on larger screens so the title stays in view) instead of a strip inside a wide box. Thumbnails for tall Vimeo videos are fetched in the video's own shape rather than padded with black bars.
 * New "Copy for email" action on the video list, the video edit screen and the Video Library: gives a ready-made picture with a play button (a tall video is shown whole on a blurred backdrop) and a link to the watch page, for pasting into an email newsletter. The link can start the video on arrival (muted) with ?play=1.
 * Open Graph / Twitter player tags and the VideoObject JSON-LD now carry each video's real dimensions instead of always 1280×720.
+
+= 1.13.1 =
+* Security: a video title containing a script, for example from Vimeo when an admin runs Sync Now, could run on the watch page through its heading or its structured data. Titles from Vimeo are now stored as plain text, the heading drops scripts, and the structured data always keeps the title inside it.
+* A password-protected video's full description is no longer readable through the "Read more" address without the password.
+* Turning the plugin off and on again no longer leaves /video-embed/, /video-sitemap.xml and the topic pages returning "not found" until Permalinks are saved.
 
 = 1.13.0 =
 * Topics: videos are now organized into topics (Videos → Topics), each with its own root-level landing page (/homilies/, /parish-mission/, …) using the split-hero hub layout. A topic with a Vimeo Showcase ID syncs automatically; a topic without one is curated by hand from the video edit screens. The other topics appear as tab links above the browse grid. Existing sites are migrated automatically: the configured showcase becomes the first topic, keeping its landing page URL.

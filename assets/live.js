@@ -123,7 +123,8 @@
 		}
 	};
 
-	Player.prototype.showLive = function (live, first) {
+	/** `byHand`: someone pressed a button, so the browser lets it start with sound. */
+	Player.prototype.showLive = function (live, first, byHand) {
 		if (this.kind === 'live' && this.playback === live.playback) {
 			this.caption('live', live.title);
 			return;
@@ -133,8 +134,10 @@
 			return;
 		}
 		this.offer.hidden = true;
-		// Already here when it began: start it. Just arrived: let them press play.
-		this.play(live, !first);
+		// Already here when it began: start it, muted unless they asked for it,
+		// as phones and tablets won't start sound by themselves. Just arrived:
+		// let them press play.
+		this.play(live, first ? null : byHand ? 'sound' : 'muted');
 		this.kind = 'live';
 		this.caption('live', live.title);
 	};
@@ -146,7 +149,7 @@
 		button.textContent = this.text.watchLive;
 		button.addEventListener('click', function () {
 			self.kind = 'card';
-			self.showLive(live, false);
+			self.showLive(live, false, true);
 		});
 		this.offer.replaceChildren(this.text.nowOn + ' ', button);
 		this.offer.hidden = false;
@@ -170,7 +173,7 @@
 				'<svg width="68" height="68" viewBox="0 0 68 68" fill="none" aria-hidden="true" focusable="false">' +
 				'<circle cx="34" cy="34" r="34" fill="rgba(0,0,0,0.7)"/><path d="M45 34L28 44V24L45 34Z" fill="white"/></svg>');
 			button.addEventListener('click', function () {
-				self.play(latest, true);
+				self.play(latest, 'sound');
 				self.kind = 'watching';
 				self.stage.querySelector('iframe').focus();
 			});
@@ -191,9 +194,10 @@
 		this.now.hidden = true;
 	};
 
+	/** `start`: null to wait for play, 'sound' after a press, 'muted' when no one pressed anything. */
 	Player.prototype.play = function (v, start) {
 		var frame = document.createElement('iframe');
-		frame.src = v.playback + (start ? '?autoplay=true' : '');
+		frame.src = v.playback + (start === 'sound' ? '?autoplay=true' : start === 'muted' ? '?autoplay=true&muted=true' : '');
 		frame.allow = 'accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen';
 		frame.allowFullscreen = true;
 		frame.title = v.title;
