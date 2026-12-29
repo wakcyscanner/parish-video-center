@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Parish Video Center
  * Description: Syncs a Vimeo showcase into WordPress video posts with a gallery archive, single video pages, and VideoObject structured data. Post labels and URL slug are configurable (Homilies, Sermons, Messages, …).
- * Version: 1.13.0
+ * Version: 1.13.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: St. Paul the Apostle Catholic Church
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SVC_VERSION', '1.13.0' );
+define( 'SVC_VERSION', '1.13.1' );
 define( 'SVC_PLUGIN_FILE', __FILE__ );
 define( 'SVC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SVC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -458,6 +458,9 @@ add_filter( 'body_class', function ( $classes ) {
 register_activation_hook( __FILE__, function () {
 	SVC_Post_Type::register();
 	flush_rewrite_rules();
+	// The embed, sitemap and topic addresses are added on init, which has
+	// already run: flush again on the next request, once they're all there.
+	update_option( 'svc_flush_rewrite', 1 );
 	SVC_Sync::schedule();
 } );
 

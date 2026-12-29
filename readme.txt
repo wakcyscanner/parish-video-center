@@ -4,7 +4,7 @@ Tags: vimeo, video, sermons, homilies, church
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.13.0
+Stable tag: 1.13.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,11 @@ Tick "Receive beta (pre-release) updates" in the plugin settings. That site will
 Plugin options and scheduled events are removed. Video posts and sideloaded media are left in place.
 
 == Changelog ==
+
+= 1.13.1 =
+* Security: a video title containing a script, for example from Vimeo when an admin runs Sync Now, could run on the watch page through its heading or its structured data. Titles from Vimeo are now stored as plain text, the heading drops scripts, and the structured data always keeps the title inside it.
+* A password-protected video's full description is no longer readable through the "Read more" address without the password.
+* Turning the plugin off and on again no longer leaves /video-embed/, /video-sitemap.xml and the topic pages returning "not found" until Permalinks are saved.
 
 = 1.13.0 =
 * Topics: videos are now organized into topics (Videos → Topics), each with its own root-level landing page (/homilies/, /parish-mission/, …) using the split-hero hub layout. A topic with a Vimeo Showcase ID syncs automatically; a topic without one is curated by hand from the video edit screens. The other topics appear as tab links above the browse grid. Existing sites are migrated automatically: the configured showcase becomes the first topic, keeping its landing page URL.

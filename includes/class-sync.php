@@ -166,7 +166,9 @@ class SVC_Sync {
 		foreach ( $videos_by_id as $vimeo_id => $video ) {
 			$seen[ $vimeo_id ] = true;
 
-			$title        = isset( $video['name'] ) ? $video['name'] : '';
+			// A Vimeo title is plain text; when an admin runs the sync, WordPress
+			// wouldn't strip tags from it, so do it here.
+			$title        = isset( $video['name'] ) ? wp_strip_all_tags( (string) $video['name'] ) : '';
 			$description  = isset( $video['description'] ) ? (string) $video['description'] : '';
 			$created_time = isset( $video['created_time'] ) ? $video['created_time'] : '';
 			$duration     = isset( $video['duration'] ) ? (int) $video['duration'] : 0;

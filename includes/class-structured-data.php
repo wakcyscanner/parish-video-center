@@ -106,6 +106,7 @@ class SVC_Structured_Data {
 	}
 
 	private static function print_jsonld( $data ) {
-		echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES ) . "</script>\n";
+		// JSON_HEX_TAG: a title holding "</script>" must not end the script early.
+		echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ) . "</script>\n";
 	}
 }
