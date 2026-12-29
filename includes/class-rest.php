@@ -44,7 +44,8 @@ class SVC_Rest {
 
 		if ( ! $post
 			|| SVC_Post_Type::POST_TYPE !== $post->post_type
-			|| 'publish' !== $post->post_status ) {
+			|| 'publish' !== $post->post_status
+			|| post_password_required( $post ) ) {
 			return new WP_Error( 'svc_not_found', __( 'Video not found.', 'parish-video-center' ), array( 'status' => 404 ) );
 		}
 
